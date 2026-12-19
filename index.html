@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/bennyshub/shared/usage-analytics.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chasing Rainbows</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/bennyshub/images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/bennyshub/images/favicon-16.png">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/bennyshub/shared/scan-status-badge.css">
+<link rel="stylesheet" href="css/style.css?v=2026.12.19.1">
+</head>
+<body>
+<!-- The weather: a living sky behind the table (js/sky.js). -->
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<!-- Top to bottom: what's being said, the other players, the table (only cards live in the
+     middle of the screen), your rainbow and your hand, and your choices under your hand. -->
+<div id="game">
+  <div id="caption" aria-live="polite"></div>
+  <section id="seats" aria-label="Other players"></section>
+  <main id="table" aria-label="Card table"></main>
+  <section id="mineRow">
+    <div id="mine" aria-label="Your rainbow"></div>
+    <section id="hand" aria-label="Your hand"></section>
+  </section>
+  <nav id="bar" aria-label="Your choices">
+    <div id="banner"></div>
+    <div id="choices" class="choices"></div>
+    <div id="panels"></div>
+    <div id="choiceStatus"></div>
+  </nav>
+</div>
+<button id="pauseBtn" type="button" aria-label="Pause"><span>⏸️</span> Pause</button>
+<div id="fly" aria-hidden="true"></div>
+<div id="fxLayer" aria-hidden="true"></div>
+<div id="overlay"></div>
+<div id="holdRing" aria-hidden="true"><i></i><span>Keep holding to pause</span></div>
+
+<!-- Hub shared modules first, in the hub's order (ACCESSIBILITY.md §5): the platform and the
+     choice scanner before the managers, the adapter before the game. -->
+<script src="/bennyshub/shared/safe-audio.js" onerror="console.warn('safe-audio.js missing')"></script>
+<script src="/bennyshub/shared/platform.js"></script>
+<script src="/bennyshub/shared/scan-status-badge.js"></script>
+<script src="/bennyshub/shared/choice-scan.js"></script>
+<script src="/bennyshub/shared/voice-manager.js" onerror="console.warn('voice-manager.js missing')"></script>
+<script src="/bennyshub/shared/communication-channel.js"></script>
+<script src="/bennyshub/shared/communication-speech.js"></script>
+<script src="/bennyshub/shared/ios-audio-fix.js" onerror="console.warn('ios-audio-fix.js missing')"></script>
+<script src="/bennyshub/shared/scan-manager.js" onerror="console.warn('scan-manager.js missing')"></script>
+<script src="/bennyshub/shared/choice-scan-adapter.js"></script>
+
+<!-- The rules: pure, no DOM - the same files the Node tests run. -->
+<script src="js/cards.js?v=2026.12.19.1"></script>
+<script src="js/engine.js?v=2026.12.19.1"></script>
+<script src="js/ai.js?v=2026.12.19.1"></script>
+<script src="js/words.js?v=2026.12.19.1"></script>
+<script src="js/menus.js?v=2026.12.19.1"></script>
+<script src="js/display.js?v=2026.12.19.1"></script>
+<!-- The show. -->
+<script src="js/sky.js?v=2026.12.19.1" onerror="console.warn('sky.js missing: the game plays without weather')"></script>
+<script src="js/table.js?v=2026.12.19.1"></script>
+<script src="js/narrator.js?v=2026.12.19.1"></script>
+<script src="js/audio.js?v=2026.12.19.1"></script>
+<script src="js/fx.js?v=2026.12.19.1"></script>
+<script src="js/app.js?v=2026.12.19.1"></script>
+</body>
+</html>

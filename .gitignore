@@ -1,0 +1,16 @@
+# Private rights and publishing records must never enter GitHub.
+/[Rr][Ii][Gg][Hh][Tt][Ss] [Aa][Nn][Dd] [Pp][Uu][Bb][Ll][Ii][Ss][Hh][Ii][Nn][Gg]*/
+# Windows and editor clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Local-only: kept on this computer, not published (the website repo did not track these either).
+/CHanges-October14
+/REFERENCE\ DATA/
+/tests/
+/tools/
+
+# Made by .github/publish.cjs (the Pages workflow; --list for local offline tests).
+/offline.json
+/_site/
