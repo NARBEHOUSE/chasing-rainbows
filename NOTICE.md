@@ -25,7 +25,7 @@ The following content is **excluded from the NARBE MIT software license**:
 | --- | --- |
 | Card artwork and copies derived from it | `img/cards/*` |
 | Original artwork, rules PDF and partner documents | `REFERENCE DATA/*` |
-| Hub thumbnail derived from card artwork | `../../../images/games/chasingrainbows.png` |
+| Hub thumbnail derived from card artwork | `images/games/chasingrainbows.png` in the `NARBEHOUSE/bennyshub` repository (served at `/bennyshub/images/games/chasingrainbows.png`) |
 | Protected third-party rules wording and adapted expressive text | `js/cards.js` (`RULES`), the rule explanations in `js/app.js` (`HOWTO`), the Card Gallery, and copies of that content in documentation |
 | Original game branding | Chasing Rainbows names, logos and other marks, to the extent protected |
 

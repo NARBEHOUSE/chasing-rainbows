@@ -69,10 +69,10 @@ switch-access design is in README-ACCESSIBLE.md.
 | | |
 | --- | --- |
 | Date | 2026-10-12 |
-| Folder | `bennyshub/apps/games/CHASINGRAINBOWS/` |
+| Repository | `NARBEHOUSE/chasing-rainbows`, served at `/chasing-rainbows/` (until 2026-12-19 the folder `bennyshub/apps/games/CHASINGRAINBOWS/` in the website repository) |
 | Partners | **Inclusive Imagination LLC**: the game, rules and card art. **NARBE House**: this switch-access digital edition. |
 | Source material | `REFERENCE DATA/`: rules PDF v4, 18 card images, two placeholder Word documents |
-| Standard it must meet | `ACCESSIBILITY.md` at the hub root (and `bennyshub/ACCESSIBILITY.md` on the website copy) |
+| Standard it must meet | `ACCESSIBILITY.md` in the `NARBEHOUSE/bennyshub` repository |
 
 ## The idea
 
@@ -834,7 +834,7 @@ PC. Visual and switch checks are done by a person.
 
 ## 13. Hub integration (at release, after approval)
 
-- Add to `bennyshub/apps/games/games.json`:
+- Add to `apps/games/games.json` in the `NARBEHOUSE/bennyshub` repository (today the entry's `path` is `/chasing-rainbows/`):
 
   ```json
   {
