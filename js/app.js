@@ -201,7 +201,11 @@
     fitCard();
     syncChoice({ fresh: !keep, restoreId: opts.restore ? memory.get(memKey(name, opts)) : null });
     showFocus();
-    if (!keep && opts.announce !== false && meta.announce !== false) {
+    if (!keep && meta.warning) {
+      N.hush();
+      const ticket = vm()?.speak(meta.warning, {force:true});
+      window.NarbeChoiceScanAdapter?.holdForSpeech(ticket, meta.warning);
+    } else if (!keep && opts.announce !== false && meta.announce !== false) {
       announceOpen(opts.restore ? strip(meta.title || '') : meta.speech || strip((meta.title || '') + '. ' + (meta.sub || '')));
     }
   }
@@ -291,10 +295,10 @@
     if (say) choice.announce(say, { parkingLabel: parking });
   }
   function defaultHint() {
-    const s = sm(), auto = !!(s && s.getSettings().autoScan), brake = auto && s.getSettings().spaceBrake;
-    const keys = auto ? '<kbd>Enter</kbd> picks the highlighted choice' + (brake ? ' · <kbd>Space</kbd> pauses the scan' : '')
-      : 'Tap <kbd>Space</kbd> = next · hold <kbd>Space</kbd> = back · <kbd>Enter</kbd> = choose';
-    return keys;
+    const h = window.NarbeSwitchInput.hints();
+    const scan = '<kbd>' + h.scan + '</kbd>', select = '<kbd>' + h.select + '</kbd>';
+    return h.auto ? select + ' picks the highlighted choice' + (h.brake ? ' · ' + scan + ' pauses the scan' : '')
+      : 'Tap ' + scan + ' = next' + (h.reverse ? ' · hold ' + scan + ' = back' : '') + ' · ' + select + ' = choose';
   }
 
   /* ── mouse and touch: tap a highlighted-able thing to choose it ─────────── */
@@ -344,6 +348,11 @@
     r.style.setProperty('--p', Math.max(0, Math.min(1, p)).toFixed(3));
   }
   function onKeyDown(e) {
+    if (ctx === 'card' && screen === 'websiteWarning' && ['Escape', 'BrowserBack', 'Backspace'].includes(e.code)) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      if (!e.repeat) backToCredits();
+      return;
+    }
     if (!isSwitch(e.code)) return;
     e.preventDefault();
     if (e.repeat) return;
@@ -1231,9 +1240,11 @@
     { e: '⛈️', t: 'Weather Cards', s: '<p><b>Double Draw</b>: draw two. <b>Fog Skip</b>: a player misses a turn. <b>Wind Trade</b>: swap a card with a player.</p>' +
       '<p><b>Storm Shuffle</b>: name a card, and every copy goes back in the deck. <b>Cloud Block</b> stops a weather card, any time.</p>' +
       '<p>A weather card on top of the discard pile <b>freezes</b> it: nobody can take it.</p>' },
-    { e: '🔘', t: 'Playing with Switches', s: '<p>Tap <b>Space</b> to move, <b>hold Space</b> to go back, <b>Enter</b> to choose. With Auto Scan, Enter is all you need.</p>' +
-      '<p><b>Look</b> reads your hand, your rainbow and the table. <b>Pause</b> is always the last choice. Holding Enter for five seconds pauses too.</p>' +
-      '<p>A <b>★</b> marks the Rainbow Helper\'s suggestion.</p>' },
+    { e: '🔘', t: 'Playing with Switches', get s() {
+      const { select, tap } = window.NarbeSwitchInput.hints();
+      return '<p>' + window.NarbeSwitchInput.menuHint() + '</p>' +
+      '<p><b>Look</b> reads your hand, your rainbow and the table. <b>Pause</b> is always the last choice.' + (tap ? '' : ' Holding ' + select + ' for five seconds pauses too.') + '</p>' +
+      '<p>A <b>★</b> marks the Rainbow Helper\'s suggestion.</p>'; } },
     { e: '👥', t: 'Ways to Play', s: '<p><b>Chasing Rainbows Full — Most Complex:</b> all cards.</p><p><b>Chasing Rainbows Lite — More Complex:</b> no Day or Night.</p><p><b>Rainbow Race Full — Less Complex:</b> colors, Wilds, Sun and Rain.</p><p><b>Rainbow Race Lite — Least Complex:</b> colors and Wilds only.</p>' +
       '<p><b>House Rules</b>: choose which cards are in the deck.</p>' +
       '<p><b>Share the switch</b>: up to six people take turns at one screen. Your hand is hidden until you say you\'re ready.</p>' },
@@ -1356,8 +1367,8 @@
         { id: 'size', icon: '🔍', label: 'Text Size', value: Math.round(S.textSize * 100) + '%', speech: 'Text size, ' + Math.round(S.textSize * 100) + ' percent',
           action: () => { const n = cycle([1, 1.15, 1.3, 1.5], S.textSize); set('textSize', n, 'Text size, ' + Math.round(n * 100) + ' percent'); } },
         { id: 'auto', icon: '🔁', label: 'Auto Scan', value: auto ? 'On — One Switch' : 'Off — Two Switches',
-          speech: auto ? 'Auto scan on. One switch: Enter chooses.' : 'Auto scan off. Two switches: Space moves, Enter chooses.',
-          action: () => { if (!s) return; s.toggleAutoScan(); refresh(); scanSpeak(s.getSettings().autoScan ? 'Auto scan on. One switch. Enter chooses.' : 'Auto scan off. Two switches. Space moves, Enter chooses.'); } },
+          speech: window.NarbeSwitchInput.autoHint(auto),
+          action: () => { if (!s) return; s.toggleAutoScan(); refresh(); scanSpeak(window.NarbeSwitchInput.autoHint()); } },
         { id: 'speed', icon: '⏲️', label: 'Scan Speed', value: (speed / 1000) + 's', speech: 'Scan speed, ' + (speed / 1000) + ' seconds',
           action: () => { if (s) { s.cycleScanSpeed(); refresh(); scanSpeak('Scan speed ' + (s.getScanInterval() / 1000) + ' seconds'); } } },
         { id: 'sfx', icon: '🔊', label: 'Sound Effects', value: S.sfx ? 'On' : 'Off', speech: 'Sound effects, ' + (S.sfx ? 'on' : 'off'),
@@ -1432,20 +1443,32 @@
         layout: 'grid2', speech: title + ' ' + how + (w.legend ? ' With Day and Night too!' : '') + ' ' + record };
     },
 
+    websiteWarning: () => {
+      const warning = 'The Inclusive Imagination website opens in your browser. Switch scanning stops there. You may need help to return to the game.';
+      return {
+        title: 'Open website?', sub: '<p>' + warning + '</p>', warning,
+        items: [
+          { id: 'cancel', label: 'Cancel', action: backToCredits },
+          { id: 'open', label: 'Open Inclusive Imagination website', action: () => {
+            backToCredits();
+            const url = 'https://inclusiveimagination.co/';
+            if (window.electronAPI?.openExternal) window.electronAPI.openExternal(url);
+            else window.open(url, '_blank', 'noopener,noreferrer');
+          } }
+        ]
+      };
+    },
     credits: () => ({
       art: art('💛'), title: 'Credits', size: 'wide',
       sub: "<p><b>Chasing Rainbows ICG</b> is a game by <b>Inclusive Imagination®</b>.</p><p>Card Art by <b>Adam M Botsford</b>. Chasing Rainbows, its rules and card art are TM &amp; © 2026 Inclusive Imagination LLC.</p><p>Switch Access Edition by <b>NARBE House</b>, for Benny’s Hub.</p><p>Inclusive Imagination® Home: https://inclusiveimagination.co/</p><p>Inclusive Imagination® Social Handle: @inclusiveimagination</p>",
       items: [
-        { id: 'creator-website', icon: '🌐', label: 'Inclusive Imagination® website', speech: 'Open the Inclusive Imagination website in your browser', action: () => {
-          const url = 'https://inclusiveimagination.co/';
-          if (window.electronAPI && window.electronAPI.openExternal) window.electronAPI.openExternal(url);
-          else window.open(url, '_blank', 'noopener,noreferrer');
-        } },
+        { id: 'creator-website', icon: '🌐', label: 'Inclusive Imagination® website', action: () => setScreen('websiteWarning') },
         back(() => setScreen('title', { restore: true })),
       ],
       speech: "Credits. Chasing Rainbows ICG is a game by Inclusive Imagination. Card Art by Adam M Botsford. Chasing Rainbows, its rules and card art are trademark and copyright 2026 Inclusive Imagination LLC. Switch Access Edition by NARBE House, for Benny’s Hub. Inclusive Imagination Home: inclusive imagination dot co. Inclusive Imagination Social Handle: at inclusive imagination.",
     }),
   };
+  function backToCredits() { setScreen('credits', {restore:true}); }
   function backFromHelp() {
     if (screenOpts && screenOpts.from === 'pause') { setScreen('pause', { restore: true }); return; }
     if (G.paused) { setScreen('pause', { restore: true }); return; }

@@ -8,6 +8,10 @@ The design and every rules decision are in [SPEC.md](SPEC.md). How the game is a
 switch players is in [README-ACCESSIBLE.md](README-ACCESSIBLE.md). Who owns what is in
 [NOTICE.md](NOTICE.md).
 
+## Hub switch controls
+
+Use **Scan** (Space by default) to move the highlight and **Select** (Enter) to choose. With **Auto Scan**, the highlight moves for you. In [Hub Settings](https://narbehouse.github.io/bennyshub/), you can change the buttons and choose whether a tap acts on press or on release. With **On Press** or hold shortcuts off, each tap acts once. To turn off Auto Scan in a game, select the same setting again to confirm.
+
 ## Credits
 
 Chasing Rainbows ICG is a game by Inclusive Imagination®.  

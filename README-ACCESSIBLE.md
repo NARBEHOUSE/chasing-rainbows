@@ -62,12 +62,11 @@ The printed-card play-along idea is optional future work, not online multiplayer
 Nothing in this game moves on its own while you decide (ACCESSIBILITY.md §4). Every screen
 uses the hub's shared choice scanner:
 
-- **Two switches:** Space moves and Enter chooses. Holding Space for 3 seconds scans backward.
-- **One switch (Auto Scan):** the highlight moves by itself, and Enter chooses. Parking, the
-  Space brake and Wait for Speech all come from Hub Settings.
-- Every menu opens with **nothing highlighted**. Enter does nothing until a choice is lit.
-- Menu choices act when the switch is **released**. A press of any length short of the
-  pause hold counts as an ordinary press.
+- With two switches, Scan moves the highlight and Select chooses. Space and Enter are the defaults. Change them in Hub Settings.
+- With Auto Scan, the highlight moves by itself. Select chooses. The Hub also controls
+  parking, the Scan brake and Wait for Speech.
+- New menus start with **nothing highlighted**. Wait for a choice or scan to one.
+- Choose On Press for an immediate action, or On Release to choose as you let go. With repeating hold shortcuts, holding Scan steps back.
 - Mouse and touch can tap any choice, hand card or nameplate directly.
 
 ## A turn
@@ -127,7 +126,7 @@ The **Block prompts** setting decides when you're asked:
   - **What just happened**.
 
   Choosing one speaks it and shows it in big print above the choice bar. Like a key on a
-  keyboard row, it then returns you to the turn menu with Look still lit, so Enter opens
+  keyboard row, it then returns you to the turn menu with Look still lit, so Select opens
   Look again.
 - Every move by every player is spoken one line at a time and never cut off by the next scene.
 - Your own scanning always cuts in. Anything you talk over can be replayed from What just happened.
@@ -140,7 +139,7 @@ The **Block prompts** setting decides when you're asked:
 
 **Pause is the last choice in every turn menu, every Block prompt and every pass-the-switch
 screen.** While others play, the bar keeps **Look** and **Pause** available. No hold is
-needed anywhere. Holding Enter for 5 seconds also pauses, and a ring appears from 2 seconds.
+needed anywhere. With hold shortcuts enabled, holding Select for 5 seconds also pauses, and a ring appears from 2 seconds.
 
 The game saves after every move. **Main Menu** and **Exit Game** keep the save, so **Continue
 Game** picks up exactly where you left off. **Restart** asks first, with Keep Playing as the
@@ -148,7 +147,7 @@ first choice.
 
 ## Sharing the switch
 
-Up to six people can take turns on the same Space and Enter. Computer players fill any
+Up to six people can take turns on the same Scan and Select buttons. Computer players fill any
 other seats.
 
 - Before each person's turn, a **pass-the-switch** card hides the hand until that person
